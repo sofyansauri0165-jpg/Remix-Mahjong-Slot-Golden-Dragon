@@ -1,0 +1,6 @@
+{
+  "name": "Mahjong Slot – Golden Dragon",
+  "description": "Game slot arcade bertema Mahjong China klasik dengan kredit virtual, animasi reel halus, putaran gratis, simbol Wild & Scatter, dan efek kemenangan Naga Emas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

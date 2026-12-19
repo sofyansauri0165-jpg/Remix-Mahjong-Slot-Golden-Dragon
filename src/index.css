@@ -1,0 +1,244 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #0b0405;
+    color: #faf3e0;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom sleek scrollbar for history / paytable modals */
+.imperial-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.imperial-scroll::-webkit-scrollbar-track {
+  background: rgba(12, 4, 5, 0.5);
+  border-radius: 999px;
+}
+
+.imperial-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #d4a644 0%, #8c641f 100%);
+  border-radius: 999px;
+}
+
+/* Slot reel motion & arcade effects */
+@keyframes reelScrollLoop {
+  0% {
+    transform: translateY(-50%);
+  }
+  100% {
+    transform: translateY(0%);
+  }
+}
+
+@keyframes tileSlam {
+  0% {
+    transform: translateY(-18px) scale(0.985);
+    filter: brightness(1.18);
+  }
+  58% {
+    transform: translateY(4px) scale(1.015);
+    filter: brightness(1.06);
+  }
+  82% {
+    transform: translateY(-2px) scale(0.998);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes winGlowPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 2px #f6d365, 0 0 18px rgba(245, 194, 66, 0.65), inset 0 0 14px rgba(245, 194, 66, 0.25);
+  }
+  50% {
+    transform: scale(1.045);
+    box-shadow: 0 0 0 3px #fff1b8, 0 0 32px rgba(245, 194, 66, 0.95), inset 0 0 22px rgba(245, 194, 66, 0.4);
+  }
+}
+
+@keyframes scatterAnticipation {
+  0%, 100% {
+    box-shadow: inset 0 0 0 2px rgba(246, 211, 101, 0.45), inset 0 0 32px rgba(220, 38, 38, 0.35);
+  }
+  50% {
+    box-shadow: inset 0 0 0 2px rgba(255, 240, 173, 0.95), inset 0 0 56px rgba(245, 158, 11, 0.55);
+  }
+}
+
+@keyframes goldSheenSweep {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-18deg);
+  }
+}
+
+@keyframes paylineTravel {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+@keyframes lanternFloat {
+  0%, 100% {
+    transform: rotate(-1.5deg) translateY(0);
+    opacity: 0.72;
+  }
+  50% {
+    transform: rotate(1.5deg) translateY(-4px);
+    opacity: 0.95;
+  }
+}
+
+@keyframes dragonAuraSpin {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.06);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+@keyframes modalPopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes toastSlideUp {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes spinButtonGlow {
+  0%, 100% {
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 24px rgba(212, 166, 68, 0.32), inset 0 2px 3px rgba(255, 240, 180, 0.65), inset 0 -4px 8px rgba(92, 18, 12, 0.75);
+  }
+  50% {
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 38px rgba(246, 211, 101, 0.58), inset 0 2px 4px rgba(255, 246, 204, 0.8), inset 0 -4px 8px rgba(92, 18, 12, 0.75);
+  }
+}
+
+.animate-reel-spin {
+  animation: reelScrollLoop 0.34s linear infinite;
+}
+
+.animate-reel-spin-fast {
+  animation: reelScrollLoop 0.22s linear infinite;
+}
+
+.animate-tile-slam {
+  animation: tileSlam 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-win-pulse {
+  animation: winGlowPulse 1.05s ease-in-out infinite;
+}
+
+.animate-scatter-anticipation {
+  animation: scatterAnticipation 0.55s ease-in-out infinite;
+}
+
+.animate-gold-sheen {
+  animation: goldSheenSweep 2.6s ease-in-out infinite;
+}
+
+.animate-payline-dash {
+  animation: paylineTravel 1.1s linear infinite;
+}
+
+.animate-lantern {
+  animation: lanternFloat 5.5s ease-in-out infinite;
+}
+
+.animate-dragon-aura {
+  animation: dragonAuraSpin 24s linear infinite;
+}
+
+.animate-modal-in {
+  animation: modalPopIn 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-toast-up {
+  animation: toastSlideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-spin-cta {
+  animation: spinButtonGlow 2.4s ease-in-out infinite;
+}
+
+.gold-metal-text {
+  background: linear-gradient(180deg, #fff5cc 0%, #f1ca63 48%, #b97d1c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.imperial-frame {
+  background: linear-gradient(160deg, #2b090d 0%, #150507 52%, #1d070a 100%);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(212, 166, 68, 0.45),
+    inset 0 1px 0 rgba(255, 232, 166, 0.35),
+    inset 0 0 36px rgba(0, 0, 0, 0.65);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-reel-spin,
+  .animate-reel-spin-fast,
+  .animate-tile-slam,
+  .animate-win-pulse,
+  .animate-scatter-anticipation,
+  .animate-gold-sheen,
+  .animate-payline-dash,
+  .animate-lantern,
+  .animate-dragon-aura,
+  .animate-spin-cta {
+    animation: none !important;
+  }
+}
